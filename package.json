@@ -1,0 +1,56 @@
+{
+  "name": "dsh-plugin-pause-guide",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Pause a running DSH task, add guidance, and continue from the current progress.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/t967518350/dsh-plugin-pause-guide.git"
+  },
+  "homepage": "https://github.com/t967518350/dsh-plugin-pause-guide#readme",
+  "bugs": {
+    "url": "https://github.com/t967518350/dsh-plugin-pause-guide/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "pause",
+    "guidance",
+    "agent"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
